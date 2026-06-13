@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoSphere — Solutions & Action Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/solutions.css" />
+</head>
+<body>
+
+<!-- ===================== BACKGROUND ===================== -->
+<div class="bg-grid"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2C12 2 17 6.5 17 12C17 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2C12 2 7 6.5 7 12C7 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2 12H22" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      EcoSphere
+    </a>
+    <nav class="nav__links">
+      <a href="index.html">Dashboard</a>
+      <a href="solutions.html" class="nav__link--active">Solutions</a>
+      <a href="index.html#sdgs">SDG Impact</a>
+      <a href="index.html#future">City 2050</a>
+    </nav>
+    <div class="nav__actions">
+      <span class="nav__status"><span class="dot dot--live"></span>Action Plan Live</span>
+      <a href="index.html#dashboard" class="btn btn--ghost btn--sm">Open Dashboard</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="index.html">Dashboard</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="index.html#sdgs">SDG Impact</a>
+    <a href="index.html#future">City 2050</a>
+    <a href="index.html#cta" class="btn btn--primary btn--sm">Get Started</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="solutions-hero" id="top">
+  <div class="solutions-hero__glow"></div>
+  <div class="solutions-hero__content">
+    <span class="eyebrow" data-aos="fade-up">
+      <span class="dot dot--live"></span>
+      Actionable Intelligence
+    </span>
+    <h1 class="solutions-hero__title" data-aos="fade-up" data-aos-delay="100">
+      <span class="text-reveal-wrapper"><span class="text-reveal-line">Data without action</span></span>
+      <span class="text-reveal-wrapper"><span class="text-reveal-line">is just noise.</span></span>
+    </h1>
+    <p class="solutions-hero__subtitle" data-aos="fade-up" data-aos-delay="200">
+      Based on real-time environmental data from Bengaluru's sensor grid, 
+      here are the precise interventions needed to achieve SDG targets by 2030.
+    </p>
+    <div class="solutions-hero__meta" data-aos="fade-up" data-aos-delay="300">
+      <div class="solutions-hero__stat">
+        <span class="solutions-hero__stat-num">4</span>
+        <span class="solutions-hero__stat-label">Priority Sectors</span>
+      </div>
+      <div class="solutions-hero__divider"></div>
+      <div class="solutions-hero__stat">
+        <span class="solutions-hero__stat-num">12</span>
+        <span class="solutions-hero__stat-label">Action Items</span>
+      </div>
+      <div class="solutions-hero__divider"></div>
+      <div class="solutions-hero__stat">
+        <span class="solutions-hero__stat-num">2030</span>
+        <span class="solutions-hero__stat-label">Target Year</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLUTIONS GRID ===================== -->
+<section class="section" id="solutions">
+  
+  <!-- SOLUTION 1 — Air Quality -->
+  <div class="solution-block" id="air-solution">
+    <div class="solution-block__header" data-aos="fade-up">
+      <div class="solution-block__icon solution-block__icon--air">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 7H13.5C15.4 7 17 5.4 17 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 12H17.5C19.4 12 21 13.6 21 15.5C21 17.4 19.4 19 17.5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <span class="solution-block__tag">SDG 13 · Climate Action</span>
+        <h2 class="solution-block__title">Air Quality Improvement Plan</h2>
+      </div>
+      <span class="solution-block__urgency urgency--high">HIGH PRIORITY</span>
+    </div>
+
+    <div class="solution-cards" data-stagger-container>
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="0">
+        <div class="solution-card__step">01</div>
+        <h3>Electrify Public Transit</h3>
+        <p>Replace 2,400 diesel buses with electric vehicles by 2027. Estimated PM2.5 reduction: <strong>22%</strong>.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹4,800 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">36 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-22% PM2.5</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="150">
+        <div class="solution-card__step">02</div>
+        <h3>Urban Green Corridors</h3>
+        <p>Plant 500,000 native trees along 120 km of major traffic arteries. Natural air filtration + carbon sequestration.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹180 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">48 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-15% AQI</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="300">
+        <div class="solution-card__step">03</div>
+        <h3>Smart Traffic Routing</h3>
+        <p>AI-powered traffic management to reduce idle time at 400 major junctions. Real-time congestion-based signal control.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹320 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">18 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-30% congestion</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION 2 — Renewable Energy -->
+  <div class="solution-block" id="energy-solution">
+    <div class="solution-block__header" data-aos="fade-up">
+      <div class="solution-block__icon solution-block__icon--energy">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L10 22L20 9H13L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <span class="solution-block__tag">SDG 7 · Clean Energy</span>
+        <h2 class="solution-block__title">Renewable Energy Transition</h2>
+      </div>
+      <span class="solution-block__urgency urgency--high">HIGH PRIORITY</span>
+    </div>
+
+    <div class="solution-cards" data-stagger-container>
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="0">
+        <div class="solution-card__step">01</div>
+        <h3>Rooftop Solar Mandate</h3>
+        <p>Mandatory solar panels on all new buildings >500 sqm. Retrofit subsidy for 100,000 existing buildings.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹2,100 Cr</span>
+            <span class="solution-metric__label">Subsidy Pool</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">60 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">+800 MW</span>
+            <span class="solution-metric__label">Capacity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="150">
+        <div class="solution-card__step">02</div>
+        <h3>Wind Farm Expansion</h3>
+        <p>Install 120 new wind turbines across 3 identified high-wind corridors on city outskirts.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹1,600 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">36 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">+360 MW</span>
+            <span class="solution-metric__label">Capacity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="300">
+        <div class="solution-card__step">03</div>
+        <h3>Grid Battery Storage</h3>
+        <p>Deploy 500 MWh of battery storage across 8 substations for night-time renewable reliability.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹900 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">24 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">500 MWh</span>
+            <span class="solution-metric__label">Storage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION 3 — Water Conservation -->
+  <div class="solution-block" id="water-solution">
+    <div class="solution-block__header" data-aos="fade-up">
+      <div class="solution-block__icon solution-block__icon--water">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15.5C5 19.5 8 22 12 22C16 22 19 19.5 19 15.5C19 10.5 12 2 12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <span class="solution-block__tag">SDG 6 · Clean Water</span>
+        <h2 class="solution-block__title">Water Conservation Strategy</h2>
+      </div>
+      <span class="solution-block__urgency urgency--medium">MEDIUM PRIORITY</span>
+    </div>
+
+    <div class="solution-cards" data-stagger-container>
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="0">
+        <div class="solution-card__step">01</div>
+        <h3>Smart Metering Rollout</h3>
+        <p>Install IoT-enabled water meters across 2 million households. Real-time leak detection and usage analytics.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹650 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">24 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-20% waste</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="150">
+        <div class="solution-card__step">02</div>
+        <h3>Pipeline Modernization</h3>
+        <p>Replace 800 km of aging water pipes with HDPE. Target 14 high-loss districts first.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹1,200 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">48 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-15% loss</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="300">
+        <div class="solution-card__step">03</div>
+        <h3>Rainwater Harvesting Mandate</h3>
+        <p>All buildings >300 sqm must install rainwater harvesting. City target: 40% of annual rainfall captured.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹90 Cr</span>
+            <span class="solution-metric__label">Subsidy</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">12 months</span>
+            <span class="solution-metric__label">Policy</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">+40% capture</span>
+            <span class="solution-metric__label">Impact</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION 4 — Carbon Reduction -->
+  <div class="solution-block" id="carbon-solution">
+    <div class="solution-block__header" data-aos="fade-up">
+      <div class="solution-block__icon solution-block__icon--carbon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M8 12H16M12 8V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <span class="solution-block__tag">SDG 13 · Climate Action</span>
+        <h2 class="solution-block__title">Carbon Neutrality Roadmap</h2>
+      </div>
+      <span class="solution-block__urgency urgency--high">HIGH PRIORITY</span>
+    </div>
+
+    <div class="solution-cards" data-stagger-container>
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="0">
+        <div class="solution-card__step">01</div>
+        <h3>EV Charging Infrastructure</h3>
+        <p>Install 5,000 public EV charging stations. Target: 30% of all vehicles electric by 2030.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹400 Cr</span>
+            <span class="solution-metric__label">Investment</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">36 months</span>
+            <span class="solution-metric__label">Timeline</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-40% CO₂</span>
+            <span class="solution-metric__label">Transport</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="150">
+        <div class="solution-card__step">02</div>
+        <h3>Green Building Code</h3>
+        <p>All new commercial buildings must achieve IGBC Gold rating. Energy efficiency improvements for existing stock.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">Regulatory</span>
+            <span class="solution-metric__label">Type</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">Immediate</span>
+            <span class="solution-metric__label">Effective</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-25% energy</span>
+            <span class="solution-metric__label">Buildings</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card solution-card stagger-item" data-stagger-delay="300">
+        <div class="solution-card__step">03</div>
+        <h3>Carbon Pricing Mechanism</h3>
+        <p>Implement city-level carbon tax on industrial emissions. Revenue funds green infrastructure projects.</p>
+        <div class="solution-card__metrics">
+          <div class="solution-metric">
+            <span class="solution-metric__value">₹500/ton</span>
+            <span class="solution-metric__label">Initial Price</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">6 months</span>
+            <span class="solution-metric__label">Legislation</span>
+          </div>
+          <div class="solution-metric">
+            <span class="solution-metric__value">-35% emissions</span>
+            <span class="solution-metric__label">Industry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================== ROADMAP TIMELINE ===================== -->
+<section class="section" id="roadmap">
+  <div class="section__head" data-aos="fade-up">
+    <span class="eyebrow eyebrow--static">Implementation Timeline</span>
+    <h2 class="section__title">Roadmap to 2030</h2>
+    <p class="section__lead">
+      Phased execution across four horizons — each milestone measurable and verifiable.
+    </p>
+  </div>
+
+  <div class="roadmap">
+    <div class="roadmap__line"></div>
+    
+    <div class="roadmap__phase" data-aos="fade-right">
+      <div class="roadmap__phase-marker">2025</div>
+      <div class="glass-card roadmap__card">
+        <h3>Phase 1: Foundation</h3>
+        <ul>
+          <li>Deploy smart meters citywide</li>
+          <li>Launch carbon pricing legislation</li>
+          <li>Begin bus fleet electrification</li>
+          <li>Activate 200 smart traffic junctions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap__phase" data-aos="fade-left">
+      <div class="roadmap__phase-marker">2027</div>
+      <div class="glass-card roadmap__card">
+        <h3>Phase 2: Scale</h3>
+        <ul>
+          <li>500,000 trees planted</li>
+          <li>1,000 EV charging stations operational</li>
+          <li>50% bus fleet electric</li>
+          <li>Wind farm Phase 1 complete</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap__phase" data-aos="fade-right">
+      <div class="roadmap__phase-marker">2028</div>
+      <div class="glass-card roadmap__card">
+        <h3>Phase 3: Accelerate</h3>
+        <ul>
+          <li>Rooftop solar mandate enforcement</li>
+          <li>Pipeline modernization 50% complete</li>
+          <li>Battery storage grid integration</li>
+          <li>Green building code universal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap__phase" data-aos="fade-left">
+      <div class="roadmap__phase-marker roadmap__phase-marker--target">2030</div>
+      <div class="glass-card roadmap__card roadmap__card--target">
+        <h3>🎯 Target State</h3>
+        <ul>
+          <li><strong>Net-zero</strong> carbon emissions</li>
+          <li><strong>65%</strong> renewable energy mix</li>
+          <li><strong>AQI < 50</strong> year-round average</li>
+          <li><strong>85%</strong> water reclamation rate</li>
+          <li><strong>100%</strong> SDG 11 · 13 · 6 compliance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta" id="cta">
+  <div class="cta__glow"></div>
+  <div class="cta__content" data-aos="zoom-in">
+    <span class="eyebrow eyebrow--static">Join the Mission</span>
+    <h2 class="cta__title">Every solution starts with a single data point.</h2>
+    <p class="cta__text">
+      EcoSphere transforms real-time environmental data into precise, costed, 
+      and timebound action plans. The technology is ready. The question is: are we?
+    </p>
+    <div class="hero__actions">
+      <a href="index.html#dashboard" class="btn btn--primary">
+        View Live Dashboard
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="index.html#sdgs" class="btn btn--ghost">SDG Progress</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2C12 2 17 6.5 17 12C17 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 12H22" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        EcoSphere
+      </a>
+      <p>Data-driven sustainability for the cities of tomorrow.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Platform</h4>
+      <a href="index.html#dashboard">Live Dashboard</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="index.html#features">Features</a>
+    </div>
+    <div class="footer__col">
+      <h4>Impact</h4>
+      <a href="index.html#sdgs">SDG 11 — Cities</a>
+      <a href="index.html#sdgs">SDG 13 — Climate</a>
+      <a href="index.html#sdgs">SDG 6 — Water</a>
+    </div>
+    <div class="footer__col">
+      <h4>Stay Updated</h4>
+      <p class="footer__note">Monthly sustainability insights.</p>
+      <form class="footer__form" onsubmit="return false;">
+        <input type="email" placeholder="you@email.com" required />
+        <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2025 EcoSphere. A concept platform for smart, sustainable cities.</span>
+    <div class="footer__sdgs">
+      <span class="footer__sdg-tag footer__sdg-tag--11">SDG 11</span>
+      <span class="footer__sdg-tag footer__sdg-tag--13">SDG 13</span>
+      <span class="footer__sdg-tag footer__sdg-tag--6">SDG 6</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script>
+  // AOS Init
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+  // Nav scroll state — identical to index page
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu — identical to index page
+  const burger = document.getElementById('burger');
+  const navMobile = document.getElementById('navMobile');
+  if (burger && navMobile) {
+    burger.addEventListener('click', () => {
+      navMobile.classList.toggle('is-open');
+      burger.classList.toggle('is-open');
+    });
+    navMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('is-open');
+        burger.classList.remove('is-open');
+      });
+    });
+  }
+
+  // Stagger animation
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.stagger-item').forEach((item, i) => {
+          setTimeout(() => item.classList.add('is-visible'), parseInt(item.dataset.staggerDelay) || i * 150);
+        });
+        staggerObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-stagger-container]').forEach(c => staggerObserver.observe(c));
+
+  // Text reveal
+  document.querySelectorAll('.text-reveal-line').forEach(line => {
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } });
+    }, { threshold: 0.5 }).observe(line);
+  });
+
+  // Spotlight
+  const spotlight = document.getElementById('spotlight');
+  if (spotlight) {
+    let raf;
+    window.addEventListener('mousemove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        spotlight.style.setProperty('--mx', (e.clientX / window.innerWidth * 100) + '%');
+        spotlight.style.setProperty('--my', (e.clientY / window.innerHeight * 100) + '%');
+        raf = null;
+      });
+    });
+  }
+
+  console.log('🌍 EcoSphere Solutions page ready!');
+</script>
+</body>
+</html>

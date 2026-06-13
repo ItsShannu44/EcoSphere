@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoSphere — Smart City Sustainability Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===================== BACKGROUND GRID + SPOTLIGHT ===================== -->
+<div class="bg-grid"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo">
+      <span class="nav__logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2C12 2 17 6.5 17 12C17 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2C12 2 7 6.5 7 12C7 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2 12H22" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      EcoSphere
+    </a>
+    <nav class="nav__links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#features">Features</a>
+      <a href="#sdgs">SDG Impact</a>
+      <a href="#future">City 2050</a>
+      <a href="solutions.html">Solutions</a>
+    </nav>
+    <div class="nav__actions">
+      <span class="nav__status"><span class="dot dot--live"></span>Live · Bengaluru Grid</span>
+      <a href="#dashboard" class="btn btn--ghost btn--sm">Open Dashboard</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#features">Features</a>
+    <a href="#sdgs">SDG Impact</a>
+    <a href="#future">City 2050</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="#cta" class="btn btn--primary btn--sm">Get Started</a>
+  </div>
+</header>
+
+<!-- ===================== SECTION 1 — HERO ===================== -->
+<section class="hero" id="top">
+  
+  <!-- VIDEO BACKGROUND -->
+  <div class="hero__video-wrapper">
+    <video class="hero__video" autoplay muted loop playsinline>
+      <source src="assets/ecosphere_bg.mp4" type="video/mp4">
+      <!-- Fallback if video doesn't load -->
+    </video>
+    <!-- BLACK GRADIENT OVERLAY — reduces opacity -->
+    <div class="hero__video-overlay"></div>
+  </div>
+
+  <div class="hero__glow hero__glow--a"></div>
+  <div class="hero__glow hero__glow--b"></div>
+
+  <div class="hero__content">
+    <div class="eyebrow" data-aos="fade-up">
+      <span class="dot dot--live"></span>
+      Real-time environmental intelligence
+    </div>
+    <h1 class="hero__title" data-aos="fade-up" data-aos-delay="80">
+      Every city leaves
+      <span class="hero__title-line">
+        <span class="text-gradient">a footprint.</span>
+      </span>
+      Make yours
+      <span class="hero__title-line">
+        <span class="text-outline">worth following.</span>
+      </span>
+    </h1>
+    <p class="hero__subtitle" data-aos="fade-up" data-aos-delay="160">
+      EcoSphere turns raw air, water, energy, and traffic data into a single living
+      view of your city — so citizens and governments can act before small problems
+      become permanent ones.
+    </p>
+    <div class="hero__actions" data-aos="fade-up" data-aos-delay="240">
+      <a href="#dashboard" class="btn btn--primary">
+        Explore Dashboard
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#sdgs" class="btn btn--ghost">View Impact</a>
+    </div>
+
+    <!-- Floating sustainability indicators -->
+    <div class="hero__metrics" data-aos="fade-up" data-aos-delay="320">
+      <div class="metric-chip metric-chip--float-1">
+        <span class="metric-chip__icon metric-chip__icon--air"></span>
+        <div>
+          <span class="metric-chip__value" data-metric="hero-aqi" data-format="plain">42</span>
+          <span class="metric-chip__label">Air Quality Index</span>
+        </div>
+      </div>
+      <div class="metric-chip metric-chip--float-2">
+        <span class="metric-chip__icon metric-chip__icon--co2"></span>
+        <div>
+          <span class="metric-chip__value" data-metric="hero-carbon" data-format="signed-percent">-18%</span>
+          <span class="metric-chip__label">Carbon vs. 2024</span>
+        </div>
+      </div>
+      <div class="metric-chip metric-chip--float-3">
+        <span class="metric-chip__icon metric-chip__icon--water"></span>
+        <div>
+          <span class="metric-chip__value" data-metric="hero-water" data-format="percent">68%</span>
+          <span class="metric-chip__label">Water Reclaimed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated city skyline -->
+  <div class="skyline" aria-hidden="true">
+    <div class="skyline__glow"></div>
+    <div class="skyline__buildings">
+      <div class="building" style="--h:38%; --w:6.5%; --delay:0"><span class="building__window w1"></span><span class="building__window w2"></span><span class="building__window w3"></span></div>
+      <div class="building" style="--h:58%; --w:8%; --delay:0.4"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building" style="--h:32%; --w:5%; --delay:0.8"><span class="building__window w1"></span></div>
+      <div class="building building--tower" style="--h:88%; --w:7%; --delay:0.2"><span class="building__antenna"></span><span class="building__window w1"></span><span class="building__window w2"></span><span class="building__window w3"></span></div>
+      <div class="building" style="--h:46%; --w:9%; --delay:0.6"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building" style="--h:70%; --w:6%; --delay:0.1"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building building--tower" style="--h:95%; --w:6.5%; --delay:0.5"><span class="building__antenna"></span><span class="building__window w1"></span><span class="building__window w2"></span><span class="building__window w3"></span></div>
+      <div class="building" style="--h:40%; --w:7%; --delay:0.3"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building" style="--h:62%; --w:8.5%; --delay:0.7"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building" style="--h:50%; --w:6%; --delay:0.9"><span class="building__window w1"></span></div>
+      <div class="building building--tower" style="--h:80%; --w:7.5%; --delay:0.15"><span class="building__antenna"></span><span class="building__window w1"></span><span class="building__window w2"></span></div>
+      <div class="building" style="--h:34%; --w:6%; --delay:0.45"><span class="building__window w1"></span></div>
+      <div class="building" style="--h:55%; --w:8%; --delay:0.75"><span class="building__window w1"></span><span class="building__window w2"></span></div>
+    </div>
+    <div class="skyline__ground"></div>
+  </div>
+
+  <a href="#challenge" class="scroll-indicator" aria-label="Scroll down">
+    <span class="scroll-indicator__mouse"><span class="scroll-indicator__wheel"></span></span>
+    <span class="scroll-indicator__label">Scroll to explore</span>
+  </a>
+</section>
+
+<!-- ===================== SECTION 2 — THE URBAN CHALLENGE ===================== -->
+<section class="section challenge-section" id="challenge">
+  <div class="section__head">
+    <span class="eyebrow eyebrow--static" data-aos="fade-up">01 · Measured Problems</span>
+    <h2 class="section__title" data-aos="fade-up" data-aos-delay="100">
+      <span class="text-reveal-wrapper">
+        <span class="text-reveal-line">Cities are growing faster</span>
+      </span>
+      <span class="text-reveal-wrapper">
+        <span class="text-reveal-line">than they can breathe.</span>
+      </span>
+    </h2>
+    <p class="section__lead" data-aos="fade-up" data-aos-delay="200">
+      Four pressures define the urban sustainability crisis. Each one compounds
+      the others — and each one is measurable, manageable, and reversible with
+      the right data.
+    </p>
+  </div>
+
+  <div class="challenge-grid" data-stagger-container>
+    <article class="glass-card challenge-card stagger-item" data-stagger-delay="0">
+      <div class="challenge-card__glow"></div>
+      <div class="challenge-card__icon challenge-card__icon--air">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 7H13.5C15.4 7 17 5.4 17 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 12H17.5C19.4 12 21 13.6 21 15.5C21 17.4 19.4 19 17.5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 17H11.5C13 17 14.2 18.2 14.2 19.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <span class="challenge-card__stat"><span class="counter-vertical" data-target="78">0</span>%</span>
+      <h3 class="challenge-card__title">Air Pollution</h3>
+      <p class="challenge-card__text">
+        Particulate matter in dense urban corridors has risen sharply over the
+        past decade, driven by traffic, construction dust, and industrial output.
+      </p>
+      <div class="challenge-card__bar"><span style="--val:78%"></span></div>
+      <span class="challenge-card__foot">PM2.5 above WHO safe levels in 78% of monitored zones</span>
+    </article>
+
+    <article class="glass-card challenge-card stagger-item" data-stagger-delay="150">
+      <div class="challenge-card__glow"></div>
+      <div class="challenge-card__icon challenge-card__icon--water">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15.5C5 19.5 8 22 12 22C16 22 19 19.5 19 15.5C19 10.5 12 2 12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 15.5C8.5 17.5 10 19 12 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <span class="challenge-card__stat"><span class="counter-vertical" data-target="31">0</span>%</span>
+      <h3 class="challenge-card__title">Water Waste</h3>
+      <p class="challenge-card__text">
+        Aging pipe networks and unmetered usage cause nearly a third of treated
+        water to be lost before it reaches a tap — in a world facing growing
+        water stress.
+      </p>
+      <div class="challenge-card__bar"><span style="--val:31%"></span></div>
+      <span class="challenge-card__foot">Non-revenue water loss across distribution networks</span>
+    </article>
+
+    <article class="glass-card challenge-card stagger-item" data-stagger-delay="300">
+      <div class="challenge-card__glow"></div>
+      <div class="challenge-card__icon challenge-card__icon--traffic">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="8" y="2" width="8" height="20" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>
+      </div>
+      <span class="challenge-card__stat"><span class="counter-vertical" data-target="96">0</span> hrs</span>
+      <h3 class="challenge-card__title">Traffic Congestion</h3>
+      <p class="challenge-card__text">
+        The average commuter loses nearly four full days a year sitting in
+        traffic — burning fuel, increasing emissions, and reducing quality of life.
+      </p>
+      <div class="challenge-card__bar"><span style="--val:64%"></span></div>
+      <span class="challenge-card__foot">Average congestion delay during peak commute hours</span>
+    </article>
+
+    <article class="glass-card challenge-card stagger-item" data-stagger-delay="450">
+      <div class="challenge-card__glow"></div>
+      <div class="challenge-card__icon challenge-card__icon--energy">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L10 22L20 9H13L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="challenge-card__stat"><span class="counter-vertical" data-target="42">0</span>%</span>
+      <h3 class="challenge-card__title">Energy Inefficiency</h3>
+      <p class="challenge-card__text">
+        Outdated grids, inefficient buildings, and poor demand forecasting waste
+        nearly half of generated energy before it ever does useful work.
+      </p>
+      <div class="challenge-card__bar"><span style="--val:42%"></span></div>
+      <span class="challenge-card__foot">Energy lost to inefficiency across the urban grid</span>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3 — SMART CITY DASHBOARD ===================== -->
+<section class="section section--dashboard" id="dashboard">
+  <div class="section__head" data-aos="fade-up">
+    <span class="eyebrow eyebrow--static">02 · Live Command Center</span>
+    <h2 class="section__title">Your city, instrumented in real time.</h2>
+    <p class="section__lead">
+      Four core indicators, refreshed continuously from sensor networks across
+      the city grid — air, carbon, energy, and water, all in one view.
+    </p>
+    <div class="live-ticker">
+      <span class="dot dot--live"></span>
+      <span>Live feed</span>
+      <span class="live-ticker__divider">·</span>
+      <span id="liveTimestamp">Updated just now</span>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+
+    <div class="glass-card dash-card" data-aos="zoom-in" data-aos-delay="0">
+      <div class="dash-card__head">
+        <span class="dash-card__label">Air Quality Index</span>
+        <span class="status-pill status-pill--good" data-status="aqi">Good</span>
+      </div>
+      <div class="dash-card__body">
+        <div class="ring" data-ring data-metric="aqi" data-value="42" data-max="100" data-min="18" data-step="4" data-color="var(--c-mint)">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring__progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring__value">
+            <span class="counter" data-target="42">0</span>
+            <small>AQI</small>
+          </div>
+        </div>
+        <div class="dash-card__meta">
+          <p>PM2.5 / PM10 composite index across 120 city sensors.</p>
+          <div class="dash-card__trend dash-card__trend--down" data-trend="aqi">▼ 12% from last week</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card dash-card" data-aos="zoom-in" data-aos-delay="100">
+      <div class="dash-card__head">
+        <span class="dash-card__label">Carbon Footprint</span>
+        <span class="status-pill status-pill--ok" data-status="carbon">On Track</span>
+      </div>
+      <div class="dash-card__body">
+        <div class="ring" data-ring data-metric="carbon" data-value="64" data-max="100" data-min="55" data-step="3" data-color="var(--c-sky)">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring__progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring__value">
+            <span class="counter" data-target="64">0</span>
+            <small>% to 2030 goal</small>
+          </div>
+        </div>
+        <div class="dash-card__meta">
+          <p>Citywide CO₂e emissions tracked against net-zero roadmap.</p>
+          <div class="dash-card__trend dash-card__trend--down" data-trend="carbon">▼ 18% YoY emissions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card dash-card" data-aos="zoom-in" data-aos-delay="200">
+      <div class="dash-card__head">
+        <span class="dash-card__label">Renewable Energy</span>
+        <span class="status-pill status-pill--good" data-status="renewable">Rising</span>
+      </div>
+      <div class="dash-card__body">
+        <div class="ring" data-ring data-metric="renewable" data-value="57" data-max="100" data-min="45" data-step="5" data-color="var(--c-amber)">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring__progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring__value">
+            <span class="counter" data-target="57">0</span>
+            <small>% of grid</small>
+          </div>
+        </div>
+        <div class="dash-card__meta">
+          <p>Solar, wind, and hydro share of total power generation.</p>
+          <div class="dash-card__trend dash-card__trend--up" data-trend="renewable">▲ 9% this quarter</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card dash-card" data-aos="zoom-in" data-aos-delay="300">
+      <div class="dash-card__head">
+        <span class="dash-card__label">Water Conservation</span>
+        <span class="status-pill status-pill--ok" data-status="water">Stable</span>
+      </div>
+      <div class="dash-card__body">
+        <div class="ring" data-ring data-metric="water" data-value="68" data-max="100" data-min="58" data-step="4" data-color="var(--c-mint-2)">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring__progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring__value">
+            <span class="counter" data-target="68">0</span>
+            <small>% reclaimed</small>
+          </div>
+        </div>
+        <div class="dash-card__meta">
+          <p>Treated and recycled water returned to municipal supply.</p>
+          <div class="dash-card__trend dash-card__trend--up" data-trend="water">▲ 5% from last month</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dash-strip" data-aos="fade-up">
+    <div class="dash-strip__item">
+      <span class="dash-strip__num"><span class="counter" data-metric="sensors" data-min="1190" data-max-val="1310" data-step="6" data-target="1248">0</span></span>
+      <span class="dash-strip__label">Active sensors online</span>
+    </div>
+    <div class="dash-strip__divider"></div>
+    <div class="dash-strip__item">
+      <span class="dash-strip__num"><span class="counter" data-metric="uptime" data-min="88" data-max-val="99" data-step="0.4" data-target="92">0</span>%</span>
+      <span class="dash-strip__label">Data uptime this month</span>
+    </div>
+    <div class="dash-strip__divider"></div>
+    <div class="dash-strip__item">
+      <span class="dash-strip__num"><span class="counter" data-target="14">0</span></span>
+      <span class="dash-strip__label">Districts monitored</span>
+    </div>
+    <div class="dash-strip__divider"></div>
+    <div class="dash-strip__item">
+      <span class="dash-strip__num"><span class="counter" data-metric="refresh" data-min="2" data-max-val="5" data-step="0.3" data-target="3">0</span>s</span>
+      <span class="dash-strip__label">Average refresh interval</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4 — HOW IT WORKS ===================== -->
+<section class="section" id="how">
+  <div class="section__head" data-aos="fade-up">
+    <span class="eyebrow eyebrow--static">03 · The Pipeline</span>
+    <h2 class="section__title">From sensor to street-level action.</h2>
+    <p class="section__lead">
+      EcoSphere follows a simple loop — repeated thousands of times a day across
+      every district — that turns raw signals into decisions citizens can see and trust.
+    </p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline__line"></div>
+
+    <div class="timeline__step" data-aos="fade-right" data-aos-delay="0">
+      <div class="timeline__marker">01</div>
+      <div class="glass-card timeline__card">
+        <h3>Collect Data</h3>
+        <p>IoT sensors across air, water, energy, and traffic networks stream
+        continuous readings into a unified city data layer.</p>
+      </div>
+    </div>
+
+    <div class="timeline__step" data-aos="fade-left" data-aos-delay="100">
+      <div class="timeline__marker">02</div>
+      <div class="glass-card timeline__card">
+        <h3>Analyze Impact</h3>
+        <p>Models cross-reference live readings against historical baselines
+        and SDG targets to surface what's improving — and what's at risk.</p>
+      </div>
+    </div>
+
+    <div class="timeline__step" data-aos="fade-right" data-aos-delay="200">
+      <div class="timeline__marker">03</div>
+      <div class="glass-card timeline__card">
+        <h3>Generate Insights</h3>
+        <p>Patterns become plain-language insights: which districts need
+        intervention, and which policies are already paying off.</p>
+      </div>
+    </div>
+
+    <div class="timeline__step" data-aos="fade-left" data-aos-delay="300">
+      <div class="timeline__marker">04</div>
+      <div class="glass-card timeline__card">
+        <h3>Enable Action</h3>
+        <p>Citizens and city teams receive targeted recommendations — from
+        reroute alerts to maintenance dispatches — closing the loop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5 — SMART FEATURES ===================== -->
+<section class="section" id="features">
+  <div class="section__head" data-aos="fade-up">
+    <span class="eyebrow eyebrow--static">04 · The Platform</span>
+    <h2 class="section__title">One platform, every sustainability signal.</h2>
+    <p class="section__lead">
+      Six integrated modules give every stakeholder — from a single resident to
+      a city's infrastructure office — the same shared source of truth.
+    </p>
+  </div>
+
+  <div class="features-grid">
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7H13C15 7 16.5 5.4 16.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 12H17.5C19.4 12 21 13.6 21 15.5C21 17.4 19.4 19 17.5 19H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 17H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <h3 class="feature-card__title">Waste Monitoring</h3>
+      <p class="feature-card__text">
+        Smart bins and route sensors track fill levels and recycling rates,
+        cutting collection trips and landfill overflow.
+      </p>
+      <span class="feature-card__tag">SDG 11</span>
+    </article>
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="80">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15.5C5 19.5 8 22 12 22C16 22 19 19.5 19 15.5C19 10.5 12 2 12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 class="feature-card__title">Water Tracking</h3>
+      <p class="feature-card__text">
+        District-level flow meters detect leaks within hours instead of weeks,
+        protecting supply and reducing waste.
+      </p>
+      <span class="feature-card__tag">SDG 6</span>
+    </article>
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="160">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M4.9 4.9L7 7M17 17L19.1 19.1M19.1 4.9L17 7M7 17L4.9 19.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <h3 class="feature-card__title">Air Quality Analytics</h3>
+      <p class="feature-card__text">
+        Pollutant-level heatmaps and forecasts help residents plan routes and
+        outdoor activity around cleaner air windows.
+      </p>
+      <span class="feature-card__tag">SDG 13</span>
+    </article>
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L10 22L20 9H13L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 class="feature-card__title">Renewable Energy Insights</h3>
+      <p class="feature-card__text">
+        Real-time generation mix and demand forecasting help the grid lean
+        further into solar, wind, and storage every month.
+      </p>
+      <span class="feature-card__tag">SDG 13</span>
+    </article>
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="80">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="6" width="4" height="13" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="3" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <h3 class="feature-card__title">Green Mobility</h3>
+      <p class="feature-card__text">
+        Live transit, cycling, and EV-charging data make low-carbon journeys
+        the easiest option, not the inconvenient one.
+      </p>
+      <span class="feature-card__tag">SDG 11</span>
+    </article>
+
+    <article class="glass-card feature-card" data-aos="fade-up" data-aos-delay="160">
+      <div class="feature-card__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12L21 8M12 12L3 8M12 12V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 class="feature-card__title">Sustainability Intelligence</h3>
+      <p class="feature-card__text">
+        A unified scoring model blends every signal into one transparent
+        sustainability score per district, updated daily.
+      </p>
+      <span class="feature-card__tag">SDG 11 · 13 · 6</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 6 — SDG IMPACT CENTER ===================== -->
+<section class="section" id="sdgs">
+  <div class="section__head" data-aos="fade-up">
+    <span class="eyebrow eyebrow--static">05 · Global Goals, Local Action</span>
+    <h2 class="section__title">Built around three UN Sustainable Development Goals.</h2>
+    <p class="section__lead">
+      Every metric on EcoSphere maps directly to a measurable contribution
+      toward these goals — turning global targets into local accountability.
+    </p>
+  </div>
+
+  <div class="sdg-grid">
+
+    <article class="glass-card sdg-card sdg-card--11" data-aos="flip-up" data-aos-delay="0">
+      <div class="sdg-card__top">
+        <span class="sdg-card__num">11</span>
+        <h3>Sustainable Cities &amp; Communities</h3>
+      </div>
+      <p class="sdg-card__contribution">
+        EcoSphere helps cities plan green mobility corridors, manage waste
+        more efficiently, and give residents a transparent view of
+        neighborhood-level livability.
+      </p>
+      <div class="sdg-card__stats">
+        <div><span class="counter" data-target="23">0</span>%<small>increase in green space access</small></div>
+        <div><span class="counter" data-target="14">0</span><small>districts using live planning data</small></div>
+      </div>
+    </article>
+
+    <article class="glass-card sdg-card sdg-card--13" data-aos="flip-up" data-aos-delay="100">
+      <div class="sdg-card__top">
+        <span class="sdg-card__num">13</span>
+        <h3>Climate Action</h3>
+      </div>
+      <p class="sdg-card__contribution">
+        Continuous emissions tracking and renewable-mix monitoring give cities
+        the evidence base they need to hit science-aligned climate targets.
+      </p>
+      <div class="sdg-card__stats">
+        <div><span class="counter" data-target="18">0</span>%<small>reduction in citywide CO₂e (YoY)</small></div>
+        <div><span class="counter" data-target="57">0</span>%<small>of power from renewables</small></div>
+      </div>
+    </article>
+
+    <article class="glass-card sdg-card sdg-card--6" data-aos="flip-up" data-aos-delay="200">
+      <div class="sdg-card__top">
+        <span class="sdg-card__num">6</span>
+        <h3>Clean Water &amp; Sanitation</h3>
+      </div>
+      <p class="sdg-card__contribution">
+        Leak detection, usage monitoring, and reclamation tracking protect
+        water supply for residents while reducing pressure on treatment plants.
+      </p>
+      <div class="sdg-card__stats">
+        <div><span class="counter" data-target="31">0</span>%<small>reduction in distribution loss</small></div>
+        <div><span class="counter" data-target="68">0</span>%<small>of wastewater reclaimed</small></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 7 — CITY OF THE FUTURE ===================== -->
+<section class="section future" id="future">
+  <div class="section__head">
+    <span class="eyebrow eyebrow--static" data-aos="fade-up">06 · The Vision</span>
+    <h2 class="section__title" data-aos="fade-up" data-aos-delay="100">
+      <span class="text-reveal-wrapper">
+        <span class="text-reveal-line">This is what a measured</span>
+      </span>
+      <span class="text-reveal-wrapper">
+        <span class="text-reveal-line">city looks like.</span>
+      </span>
+    </h2>
+    <p class="section__lead" data-aos="fade-up" data-aos-delay="200">
+      A living model of the city — every node represents a real data stream,
+      every glow a system that's working the way it should.
+    </p>
+  </div>
+
+  <!-- MAIN FUTURE LAYOUT -->
+  <div class="future-layout">
+
+    <!-- LEFT — Video Frame -->
+    <div class="future-video-frame" data-aos="fade-right" data-aos-delay="300">
+      <div class="future-video-frame__border">
+        <div class="future-video-frame__glow"></div>
+        <div class="future-video-frame__inner">
+          <video class="future-video" autoplay muted loop playsinline>
+            <source src="assets/Future-City.mp4" type="video/mp4" audio="muted">
+          </video>
+          <div class="future-video-overlay"></div>
+        </div>
+        <!-- Frame corner accents -->
+        <div class="frame-corner frame-corner--tl"></div>
+        <div class="frame-corner frame-corner--tr"></div>
+        <div class="frame-corner frame-corner--bl"></div>
+        <div class="frame-corner frame-corner--br"></div>
+      </div>
+      <div class="future-video-label">
+        <span class="dot dot--live"></span>
+        Live City Feed · 2050 Projection
+      </div>
+    </div>
+
+    <!-- RIGHT — Info Cards + Score -->
+    <div class="future-info-panel">
+
+      <!-- Info Nodes -->
+      <div class="future-info-node" data-aos="fade-left" data-aos-delay="400">
+        <div class="future-info-node__icon future-info-node__icon--energy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L10 22L20 9H13L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="future-info-node__content">
+          <span class="future-info-node__label">District Energy Grid</span>
+          <span class="future-info-node__value" id="future-energy-value">57% renewable</span>
+          <div class="future-info-node__bar"><span style="--future-val:57%"></span></div>
+        </div>
+      </div>
+
+      <div class="future-info-node" data-aos="fade-left" data-aos-delay="500">
+        <div class="future-info-node__icon future-info-node__icon--air">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="future-info-node__content">
+          <span class="future-info-node__label">Air Sensors — Sector 4</span>
+          <span class="future-info-node__value" id="future-air-value">AQI 38 · Good</span>
+          <div class="future-info-node__bar"><span style="--future-val:38%"></span></div>
+        </div>
+      </div>
+
+      <div class="future-info-node" data-aos="fade-left" data-aos-delay="600">
+        <div class="future-info-node__icon future-info-node__icon--water">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15.5C5 19.5 8 22 12 22C16 22 19 19.5 19 15.5C19 10.5 12 2 12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="future-info-node__content">
+          <span class="future-info-node__label">Water Reclamation Plant</span>
+          <span class="future-info-node__value" id="future-water-value">68% recycled</span>
+          <div class="future-info-node__bar"><span style="--future-val:68%"></span></div>
+        </div>
+      </div>
+
+      <div class="future-info-node" data-aos="fade-left" data-aos-delay="700">
+        <div class="future-info-node__icon future-info-node__icon--transit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="6" width="4" height="13" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="3" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="future-info-node__content">
+          <span class="future-info-node__label">Transit Network</span>
+          <span class="future-info-node__value" id="future-transit-value">112 EV buses active</span>
+          <div class="future-info-node__bar"><span style="--future-val:72%"></span></div>
+        </div>
+      </div>
+
+      <!-- Central Score -->
+      <div class="future-score-panel" data-aos="zoom-in" data-aos-delay="800">
+        <div class="future-score-ring">
+          <div class="ring ring--future" data-ring data-metric="cityscore" data-value="87" data-max="100" data-min="80" data-step="2" data-color="var(--c-mint)">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring__progress" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring__value">
+              <span class="counter" data-target="87">0</span>
+              <small>City Score</small>
+            </div>
+          </div>
+        </div>
+        <div class="future-score-info">
+          <span class="future-score-info__title">Sustainability Index</span>
+          <span class="future-score-info__desc">Real-time composite score across all 14 districts</span>
+          <span class="future-score-info__trend">▲ 3.2% this month</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Stats Strip -->
+  <div class="future-stats-strip" data-aos="fade-up" data-aos-delay="900">
+    <div class="future-stat-item">
+      <span class="future-stat-item__num" data-count="14">14</span>
+      <span class="future-stat-item__label">Smart Districts</span>
+    </div>
+    <div class="future-stat-divider"></div>
+    <div class="future-stat-item">
+      <span class="future-stat-item__num" data-count="1248">1,248</span>
+      <span class="future-stat-item__label">IoT Sensors Deployed</span>
+    </div>
+    <div class="future-stat-divider"></div>
+    <div class="future-stat-item">
+      <span class="future-stat-item__num" data-count="92">92%</span>
+      <span class="future-stat-item__label">Prediction Accuracy</span>
+    </div>
+    <div class="future-stat-divider"></div>
+    <div class="future-stat-item">
+      <span class="future-stat-item__num" data-count="3">3s</span>
+      <span class="future-stat-item__label">Data Refresh Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 8 — FINAL CTA ===================== -->
+<section class="cta" id="cta">
+  <div class="cta__glow"></div>
+  <div class="cta__content" data-aos="zoom-in">
+    <span class="eyebrow eyebrow--static">07 · Join the Network</span>
+    <h2 class="cta__title">The next decade of cities will be measured, not guessed.</h2>
+    <p class="cta__text">
+      Whether you run a city department or just want to understand your own
+      neighborhood better — EcoSphere gives you the same real-time view.
+    </p>
+    <div class="hero__actions">
+      <a href="#dashboard" class="btn btn--primary">
+        Explore Dashboard
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#sdgs" class="btn btn--ghost">View SDG Report</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <a href="#top" class="nav__logo">
+        <span class="nav__logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2C12 2 17 6.5 17 12C17 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2C12 2 7 6.5 7 12C7 17.5 12 22 12 22" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 12H22" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        EcoSphere
+      </a>
+      <p>A unified, real-time view of urban sustainability — built for citizens,
+      planners, and the cities they share.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Platform</h4>
+      <a href="#dashboard">Live Dashboard</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#future">City 2050</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Impact</h4>
+      <a href="#sdgs">SDG 11 — Cities</a>
+      <a href="#sdgs">SDG 13 — Climate</a>
+      <a href="#sdgs">SDG 6 — Water</a>
+      <a href="#challenge">Urban Challenges</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Stay Updated</h4>
+      <p class="footer__note">Get a monthly snapshot of citywide sustainability metrics.</p>
+      <form class="footer__form" onsubmit="return false;">
+        <input type="email" placeholder="you@email.com" required />
+        <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2025 EcoSphere. A concept platform for smart, sustainable cities.</span>
+    <div class="footer__sdgs">
+      <span class="footer__sdg-tag footer__sdg-tag--11">SDG 11</span>
+      <span class="footer__sdg-tag footer__sdg-tag--13">SDG 13</span>
+      <span class="footer__sdg-tag footer__sdg-tag--6">SDG 6</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
