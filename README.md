@@ -4,7 +4,7 @@ EcoSphere is a futuristic smart city sustainability platform designed to address
 
 ## 🚀 Live Demo
 
-🔗 **Website:** 
+🔗 **Website:** https://eco-sphere-delta.vercel.app/
 
 ---
 
